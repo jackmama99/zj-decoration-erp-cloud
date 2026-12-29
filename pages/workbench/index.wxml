@@ -1,0 +1,56 @@
+<view class="page workbench-page">
+  <view class="hero">
+    <view>
+      <view class="eyebrow">筑家装饰工程 · 经营驾驶舱</view>
+      <view class="hero-title">早上好，李工</view>
+      <view class="hero-sub">{{today}} · 先把今天的节点推进一格</view>
+    </view>
+    <view class="hero-mark">筑</view>
+  </view>
+
+  <view class="metric-grid">
+    <view class="metric-card metric-card-dark">
+      <view class="metric-label">进行中项目</view>
+      <view class="metric-value">{{stats.active}}<text class="metric-unit"> 个</text></view>
+      <view class="metric-note">共 {{stats.total}} 个项目</view>
+    </view>
+    <view class="metric-card">
+      <view class="metric-label">合同总额</view>
+      <view class="metric-value">¥{{stats.receivable / 10000}}<text class="metric-unit">万</text></view>
+      <view class="metric-note">本地演示数据</view>
+    </view>
+    <view class="metric-card">
+      <view class="metric-label">已发生支出</view>
+      <view class="metric-value">¥{{stats.collected / 10000}}<text class="metric-unit">万</text></view>
+      <view class="metric-note">含材料与人工</view>
+    </view>
+  </view>
+
+  <view class="quick-actions card">
+    <view class="section-head"><text class="section-title">快捷入口</text><text class="muted small">今天要做的事</text></view>
+    <view class="quick-grid">
+      <view class="quick-item" bindtap="goProjects"><view class="quick-icon icon-project">⌂</view><text>项目管理</text></view>
+      <view class="quick-item" bindtap="goPurchase"><view class="quick-icon icon-purchase">＋</view><text>材料采购</text></view>
+      <view class="quick-item" bindtap="goLedger"><view class="quick-icon icon-ledger">¥</view><text>收支台账</text></view>
+      <view class="quick-item" bindtap="goProjects"><view class="quick-icon icon-task">✓</view><text>施工任务</text></view><view class="quick-item" bindtap="goQuote"><view class="quick-icon icon-quote">价</view><text>报价合同</text></view><view class="quick-item" bindtap="goTask"><view class="quick-icon icon-task-alt">工</view><text>任务清单</text></view>
+    </view>
+  </view>
+
+  <view class="card project-card">
+    <view class="section-head"><text class="section-title">项目进度</text><text class="more" bindtap="goProjects">查看全部</text></view>
+    <block wx:for="{{projects}}" wx:key="id" wx:for-item="project">
+      <view class="project-row">
+        <view class="project-main"><view class="project-name">{{project.name}}</view><view class="project-meta">{{project.customer}} · {{project.manager}}</view></view>
+        <view class="project-side"><text class="badge {{project.status === '施工中' ? '' : 'warn'}}">{{project.status}}</text><text class="progress-number">{{project.progress}}%</text></view>
+      </view>
+      <view class="progress-track"><view class="progress-bar" style="width: {{project.progress}}%; background: {{project.color}};"></view></view>
+    </block>
+  </view>
+
+  <view class="card activity-card">
+    <view class="section-head"><text class="section-title">最近动态</text><text class="muted small">实时同步</text></view>
+    <block wx:for="{{activities}}" wx:key="time">
+      <view class="activity-row"><view class="activity-dot"></view><view class="activity-copy"><view class="activity-title">{{item.title}} <text class="activity-type">{{item.type}}</text></view><view class="activity-detail">{{item.detail}}</view></view><text class="activity-time">{{item.time}}</text></view>
+    </block>
+  </view>
+</view>
