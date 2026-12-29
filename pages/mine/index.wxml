@@ -1,8 +1,79 @@
-<view class="page mine-page">
-  <view class="mine-head"><view class="avatar">李</view><view class="mine-user"><view class="mine-name">{{user.name}} <text class="role-chip">{{user.role}}</text></view><view class="mine-company">{{user.company}}</view></view><view class="setting-dot">{{cloudMode ? '云端' : '本地'}}</view></view><button class="login-btn" bindtap="login">{{user.loggedIn ? '刷新微信身份' : '使用微信登录'}}</button>
-  <view class="data-overview card"><view><text class="overview-value">{{projectCount}}</text><text class="overview-label">项目</text></view><view><text class="overview-value">{{purchaseCount}}</text><text class="overview-label">采购单</text></view><view><text class="overview-value">{{ledgerCount}}</text><text class="overview-label">台账</text></view></view>
-  <view class="card menu-card"><view class="menu-row"><view class="menu-left"><text class="menu-icon green">▣</text><view><text class="menu-title">工作区设置</text><text class="menu-desc">公司名称、角色和权限</text></view></view><text class="menu-arrow">›</text></view><view class="menu-row"><view class="menu-left"><text class="menu-icon blue">◇</text><view><text class="menu-title">数据备份</text><text class="menu-desc">本地演示数据，接入云端后可同步</text></view></view><text class="menu-arrow">›</text></view><view class="menu-row" bindtap="toggleAbout"><view class="menu-left"><text class="menu-icon amber">i</text><view><text class="menu-title">关于装修 ERP</text><text class="menu-desc">查看当前版本与交付边界</text></view></view><text class="menu-arrow">›</text></view></view>
-  <view wx:if="{{showAbout}}" class="card about-card"><view class="about-title">筑家装修 ERP · 本地原型</view><view class="about-text">这是一个可以直接导入微信开发者工具的原生小程序首版。项目、报价、任务、采购和台账会优先同步到微信云数据库，未配置云环境时自动使用本机缓存。</view><view class="about-list"><text>• 已包含演示数据和恢复按钮</text><text>• 已接入微信身份上下文和云函数写入</text><text>• 支付、文件上传和权限细化需要上线配置</text></view></view>
-  <button class="danger-btn full-btn" bindtap="resetDemo">恢复演示数据</button>
-  <view class="version">筑家 ERP · v0.2.0 · 云开发接入版</view>
+<view class="page">
+  <!-- 用户头部 -->
+  <view class="user-header">
+    <view class="user-bg"></view>
+    <view class="user-main">
+      <view class="avatar">{{initial}}</view>
+      <view class="user-info">
+        <view class="user-name">{{user.name}}</view>
+        <view class="user-role">
+          <text class="role-badge">{{user.role}}</text>
+          <text class="dept">{{user.dept}}</text>
+        </view>
+        <view class="user-phone">📱 {{user.phone}}</view>
+      </view>
+      <view class="setting-btn" bindtap="goSetting">⚙️</view>
+    </view>
+  </view>
+
+  <!-- 数据统计 -->
+  <view class="container">
+    <view class="stat-row">
+      <view wx:for="{{stats}}" wx:key="label" class="stat-item">
+        <view class="stat-num bold-num">{{item.value}}</view>
+        <view class="stat-label">{{item.label}}</view>
+      </view>
+    </view>
+
+    <!-- 公司信息 -->
+    <view class="company-card" bindtap="goSetting">
+      <view class="company-logo">🏢</view>
+      <view class="flex-1">
+        <view class="company-name">{{company.name}}</view>
+        <view class="company-addr ellipsis">{{company.address}}</view>
+      </view>
+      <view class="arrow-right"></view>
+    </view>
+
+    <!-- 菜单组 -->
+    <view wx:for="{{menus}}" wx:key="group" wx:for-item="group" class="menu-group">
+      <view class="menu-group-title">{{group.group}}</view>
+      <view class="menu-card">
+        <view
+          wx:for="{{group.items}}"
+          wx:key="name"
+          class="menu-item"
+          data-item="{{item}}"
+          bindtap="goMenu"
+          hover-class="menu-item-hover"
+        >
+          <view class="menu-icon" style="background:{{item.color}}">{{item.icon}}</view>
+          <text class="menu-name">{{item.name}}</text>
+          <view wx:if="{{item.badge > 0}}" class="menu-badge">{{item.badge}}</view>
+          <view class="arrow-right"></view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 其他 -->
+    <view class="menu-group">
+      <view class="menu-group-title">其他</view>
+      <view class="menu-card">
+        <view class="menu-item" bindtap="goSetting" hover-class="menu-item-hover">
+          <view class="menu-icon bg-primary-light">⚙️</view>
+          <text class="menu-name">系统设置</text>
+          <view class="arrow-right"></view>
+        </view>
+        <view wx:if="{{isDemo}}" class="menu-item" bindtap="doReset" hover-class="menu-item-hover">
+          <view class="menu-icon bg-warning-light">🔄</view>
+          <text class="menu-name">重置演示数据</text>
+          <view class="arrow-right"></view>
+        </view>
+      </view>
+    </view>
+
+    <view class="logout-btn" bindtap="doLogout">退出登录</view>
+    <view class="version">装修ERP v{{version}}</view>
+    <view class="bottom-space"></view>
+  </view>
 </view>
