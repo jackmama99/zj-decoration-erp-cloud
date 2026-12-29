@@ -23,23 +23,33 @@
     "list": [
       {
         "pagePath": "pages/workbench/index",
-        "text": "工作台"
+        "text": "工作台",
+        "iconPath": "icons/home-normal.png",
+        "selectedIconPath": "icons/home-selected.png"
       },
       {
         "pagePath": "pages/project/index",
-        "text": "项目"
+        "text": "项目",
+        "iconPath": "icons/project-normal.png",
+        "selectedIconPath": "icons/project-selected.png"
       },
       {
         "pagePath": "pages/purchase/index",
-        "text": "采购"
+        "text": "采购",
+        "iconPath": "icons/purchase-normal.png",
+        "selectedIconPath": "icons/purchase-selected.png"
       },
       {
         "pagePath": "pages/ledger/index",
-        "text": "台账"
+        "text": "台账",
+        "iconPath": "icons/ledger-normal.png",
+        "selectedIconPath": "icons/ledger-selected.png"
       },
       {
         "pagePath": "pages/mine/index",
-        "text": "我的"
+        "text": "我的",
+        "iconPath": "icons/mine-normal.png",
+        "selectedIconPath": "icons/mine-selected.png"
       }
     ]
   },

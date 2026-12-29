@@ -33,3 +33,6 @@ button { font-size: 27rpx; line-height: 1.4; }
 .modal-title { font-size: 34rpx; font-weight: 700; margin-bottom: 26rpx; }
 .modal-actions { display: flex; gap: 18rpx; margin-top: 20rpx; }
 .modal-actions button { flex: 1; }
+button { transition: transform .16s ease, opacity .16s ease; }
+button:active { transform: scale(.985); opacity: .86; }
+.page { padding-bottom: 56rpx; }
