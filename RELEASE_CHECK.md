@@ -28,3 +28,13 @@
 ## 账号级上线条件
 
 微信开发者工具 CLI 已实际尝试打开项目，当前唯一阻断来自 `touristappid` 不是当前账号下的真实 AppID。代码和目录没有出现新的编译错误。把真实 AppID 写入项目后运行 `deploy-cloud.ps1`，再在开发者工具中选择同一个云环境即可继续部署。
+
+
+## 账号配置实测
+
+- 开发者工具 CLI 已安装并且当前账号处于登录状态
+- 使用仓库默认 `touristappid` 查询云环境时返回 `invalid appid`
+- 使用占位 AppID 执行部署时返回 `appid missing`
+- `cloud-preflight.ps1` 会在格式、环境或登录状态不满足时停止
+- `deploy-cloud.ps1` 会捕获 CLI 错误并返回失败码，同时恢复仓库中的测试配置
+- 没有真实 AppID 和 EnvId 时，不能替账号创建云环境、创建集合或上传云函数
