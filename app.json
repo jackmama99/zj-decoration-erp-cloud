@@ -1,59 +1,82 @@
 {
   "pages": [
+    "pages/login/index",
+    "pages/team/setup",
     "pages/workbench/index",
-    "pages/project/index",
-    "pages/purchase/index",
-    "pages/ledger/index",
+    "pages/project/list",
+    "pages/project/detail",
+    "pages/project/node",
+    "pages/project/inspect",
+    "pages/aftersale/list",
+    "pages/aftersale/detail",
+    "pages/customer/list",
+    "pages/customer/detail",
+    "pages/customer/edit",
+    "pages/quote/list",
+    "pages/quote/detail",
+    "pages/quote/edit",
+    "pages/contract/list",
+    "pages/contract/detail",
+    "pages/finance/index",
+    "pages/finance/receipt",
+    "pages/finance/expense",
+    "pages/material/list",
+    "pages/material/detail",
+    "pages/report/index",
+    "pages/todo/index",
     "pages/mine/index",
-    "pages/quote/index",
-    "pages/task/index"
+    "pages/team/index",
+    "pages/setting/index",
+    "pages/agreement/service",
+    "pages/agreement/privacy"
   ],
   "window": {
-    "navigationBarTitleText": "装修ERP",
-    "navigationBarBackgroundColor": "#0f766e",
-    "navigationBarTextStyle": "white",
-    "backgroundColor": "#f4f7f6",
-    "backgroundTextStyle": "light"
+    "backgroundTextStyle": "dark",
+    "navigationBarBackgroundColor": "#F5F3EF",
+    "navigationBarTitleText": "工地小掌柜",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#F5F3EF",
+    "navigationStyle": "default"
   },
   "tabBar": {
-    "color": "#8a9a97",
-    "selectedColor": "#0f766e",
-    "backgroundColor": "#ffffff",
-    "borderStyle": "black",
+    "color": "#84928C",
+    "selectedColor": "#1D4E89",
+    "backgroundColor": "#FFFFFF",
+    "borderStyle": "white",
     "list": [
       {
         "pagePath": "pages/workbench/index",
         "text": "工作台",
-        "iconPath": "icons/home-normal.png",
-        "selectedIconPath": "icons/home-selected.png"
+        "iconPath": "icons/tab_work.png",
+        "selectedIconPath": "icons/tab_work_on.png"
       },
       {
-        "pagePath": "pages/project/index",
+        "pagePath": "pages/project/list",
         "text": "项目",
-        "iconPath": "icons/project-normal.png",
-        "selectedIconPath": "icons/project-selected.png"
+        "iconPath": "icons/tab_project.png",
+        "selectedIconPath": "icons/tab_project_on.png"
       },
       {
-        "pagePath": "pages/purchase/index",
-        "text": "采购",
-        "iconPath": "icons/purchase-normal.png",
-        "selectedIconPath": "icons/purchase-selected.png"
+        "pagePath": "pages/customer/list",
+        "text": "客户",
+        "iconPath": "icons/tab_customer.png",
+        "selectedIconPath": "icons/tab_customer_on.png"
       },
       {
-        "pagePath": "pages/ledger/index",
-        "text": "台账",
-        "iconPath": "icons/ledger-normal.png",
-        "selectedIconPath": "icons/ledger-selected.png"
+        "pagePath": "pages/finance/index",
+        "text": "财务",
+        "iconPath": "icons/tab_finance.png",
+        "selectedIconPath": "icons/tab_finance_on.png"
       },
       {
         "pagePath": "pages/mine/index",
         "text": "我的",
-        "iconPath": "icons/mine-normal.png",
-        "selectedIconPath": "icons/mine-selected.png"
+        "iconPath": "icons/tab_mine.png",
+        "selectedIconPath": "icons/tab_mine_on.png"
       }
     ]
   },
   "style": "v2",
   "sitemapLocation": "sitemap.json",
-  "__usePrivacyCheck__": true
+  "lazyCodeLoading": "requiredComponents"
 }
