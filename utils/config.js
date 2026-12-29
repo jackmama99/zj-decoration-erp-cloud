@@ -1,5 +1,11 @@
-module.exports = {
-  // 生产环境填入微信云开发环境 ID。留空时使用开发者工具当前选中的云环境。
+const base = {
   cloudEnv: '',
   appVersion: '0.2.0'
 }
+let local = {}
+try {
+  local = require('./config.local')
+} catch (error) {
+  // 本地覆盖文件被 .gitignore 忽略，缺少时使用安全默认值
+}
+module.exports = { ...base, ...local }

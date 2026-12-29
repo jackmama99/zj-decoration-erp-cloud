@@ -3,9 +3,9 @@ param(
   [string]$AppId
 )
 $ErrorActionPreference = 'Stop'
-$configPath = Join-Path $PSScriptRoot 'project.config.json'
-$config = Get-Content -Raw -Encoding UTF8 $configPath | ConvertFrom-Json
-$config.appid = $AppId
-$config | ConvertTo-Json -Depth 10 | Set-Content -Encoding UTF8 $configPath
-Write-Output "已写入 AppID $AppId"
-Write-Output '下一步请在 utils/config.js 填入 cloudEnv，或在开发者工具中选择同一云环境。'
+$root = Split-Path -Parent $MyInvocation.MyCommand.Path
+$privatePath = Join-Path $root 'project.private.config.json'
+$config = @{ appid = $AppId; projectname = '装修ERP小程序' }
+$config | ConvertTo-Json -Depth 10 | Set-Content -Encoding UTF8 $privatePath
+Write-Output '已写入被 .gitignore 忽略的 project.private.config.json'
+Write-Output '真实 AppID 不会写入公开仓库，云环境 ID 请写入 utils/config.local.js 或使用 deploy-cloud.ps1。'

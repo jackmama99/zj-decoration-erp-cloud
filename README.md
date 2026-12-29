@@ -77,4 +77,4 @@
 
 ## 账号级配置
 
-真实微信 AppID 和云环境 ID 属于开发者账号配置，项目里没有伪造值。当前 `project.config.json` 保留导入用的 `touristappid`，CLI 会在没有真实 AppID 时提示“不存在此 AppID”。导入自己的小程序后，运行 `set-appid.ps1` 或 `deploy-cloud.ps1` 写入真实 AppID 和云环境 ID，再上传云函数即可。
+真实微信 AppID 和云环境 ID 属于开发者账号配置，项目里没有伪造值。当前 `project.config.json` 保留导入用的 `touristappid`，CLI 会在没有真实 AppID 时提示“不存在此 AppID”。导入自己的小程序后，运行 `set-appid.ps1` 或 `deploy-cloud.ps1` 写入本地忽略配置，再上传云函数即可。
