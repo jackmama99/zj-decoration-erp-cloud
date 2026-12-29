@@ -72,6 +72,14 @@
       </view>
     </view>
 
+    <!-- 云端同步 -->
+    <view class="group-title mt-32">云端同步</view>
+    <view class="card cloud-card">
+      <view class="cloud-head"><view><view class="cloud-title">团队数据状态</view><view class="cloud-sub">{{cloudEnabled ? '多人共享需要云开发环境' : '当前数据保存在本机'}}</view></view><view class="cloud-badge {{cloudEnabled ? 'cloud-on' : 'cloud-off'}}">{{cloudState}}</view></view>
+      <view class="info-row"><text class="info-label">环境 ID</text><text class="info-value">{{cloudEnv || '未配置'}}</text></view>
+      <view class="sync-btn" bindtap="manualSync">{{syncing ? '同步中...' : '立即同步团队数据'}}</view>
+    </view>
+
     <!-- 其他 -->
     <view class="group-title mt-32">其他</view>
     <view class="card">

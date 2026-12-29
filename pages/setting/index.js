@@ -10,6 +10,10 @@ Page({
     // 统计
     dbStats: [],
     isDemo: false,
+    cloudEnabled: false,
+    cloudState: '未启用',
+    cloudEnv: '',
+    syncing: false,
     pwdVisible: false,
     oldPwd: '',
     newPwd: '',
@@ -57,7 +61,10 @@ Page({
         phone: team.phone || '未填写'
       },
       users: store.list('users'),
-      dbStats
+      dbStats,
+      cloudEnabled: config.useCloud === true,
+      cloudState: config.useCloud === true ? (config.cloudEnv ? '已配置云环境' : '缺少云环境 ID') : '离线模式',
+      cloudEnv: config.cloudEnv || ''
     });
   },
 
@@ -94,6 +101,22 @@ Page({
         store.reset();
         wx.showToast({ title: '数据已重置', icon: 'success' });
       }
+    });
+  },
+
+  manualSync() {
+    if (!config.useCloud) {
+      wx.showToast({ title: '当前是离线模式', icon: 'none' });
+      return;
+    }
+    if (this.data.syncing) return;
+    this.setData({ syncing: true, cloudState: '同步中...' });
+    store.syncNow().then((ok) => {
+      this.setData({ syncing: false, cloudState: ok ? '最近同步成功' : '同步未完成' });
+      wx.showToast({ title: ok ? '同步完成' : '同步未完成', icon: ok ? 'success' : 'none' });
+    }).catch(() => {
+      this.setData({ syncing: false, cloudState: '同步失败' });
+      wx.showToast({ title: '同步失败，请稍后重试', icon: 'none' });
     });
   },
 
